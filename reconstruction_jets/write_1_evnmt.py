@@ -7,7 +7,7 @@ from pprint import pprint as print
 from matplotlib.ticker import MaxNLocator
 # Select file
 INPUT_FILE = (
-    "/home/eboillot/lzt_runs/zee/Zee.HIT.root" # remplacer par le chemin d’accès du fichier d’intérêt
+    "/home/eboillot/partage_git/data/Zee.HIT.root" # remplacer par le chemin d’accès du fichier d’intérêt
 )
 n = 5
 
@@ -38,7 +38,7 @@ def four_vector(edep_sum, eta, phi):
 p4 = four_vector(edep, eta,phi)
 p4_nonzero = p4[:, np.any(p4 != 0, axis=0)]
 N = p4_nonzero.shape[1]
-f = open("quadrivectors_1_evnmt.txt", "x")
+f = open("qv_Zee.txt", "x")
 for j in range(N):
     f.write(str(p4_nonzero[1,j]) +","+str(p4_nonzero[2,j]) +","+str(p4_nonzero[3,j]) +","+str(p4_nonzero[0,j])+"\n")
 f.close()

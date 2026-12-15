@@ -369,7 +369,7 @@ int main(int argc, char* argv[])
     // 2. Perform FastJet clustering
     // --------------------------------------------------------
 
-    JetDefinition jet_def(ee_genkt_algorithm, 0.2,-1.0f);
+    JetDefinition jet_def(ee_genkt_algorithm, 0.3,-1.0f);
     
     // Définition des paramètres : R, beta, gamma
     // double R = 0.7;
@@ -382,15 +382,18 @@ int main(int argc, char* argv[])
 
 
     // 2. Configurer les ghosts (rapidité max et aire par ghost) si trop faible tendance à décaller le jets vers des phi splus grands
-    double ghost_maxrap = 0.4; // Doit couvrir la rapidité de vos particules + R
-    GhostedAreaSpec area_spec(ghost_maxrap);
+    double ghost_maxrap = 0.5; // Doit couvrir la rapidité de vos particules + R
+    int repeat = 1;           // Valeur par défaut
+    double ghost_area = 0.0001; // Votre valeur personnalisée (défaut : 0.01)
+
+    GhostedAreaSpec area_spec(ghost_maxrap, repeat, ghost_area);
 
     // 3. Créer la définition d'aire (active_area ou active_area_explicit_ghosts)
     AreaDefinition area_def(active_area_explicit_ghosts, area_spec);
 
     // 4. Exécuter le clustering avec ajout automatique des ghosts
     ClusterSequenceArea clust_seq(particles, jet_def, area_def);
-    double ptmin = 1;
+    double ptmin = 10^(-5);
     vector<PseudoJet> jets = sorted_by_pt(clust_seq.inclusive_jets(ptmin));
 
     // Accéder à l'aire d'un jet
@@ -471,12 +474,14 @@ int main(int argc, char* argv[])
         auto colour = jet_colour(i);
 
         for (const auto& point : jet_points[i]) {
+            double recadrage = 0.6;
 
-            int x = eta_to_x(point.theta, theta_min, theta_max);
+            // int x = eta_to_x(point.theta, theta_min, theta_max);
+            int x = eta_to_x(point.theta,theta_min-recadrage,theta_max+recadrage);
             int y = phi_to_y(point.phi);
 
             draw_circle(
-                x, y, 4,
+                x, y, 0.1,
                 colour[0],
                 colour[1],
                 colour[2]
@@ -508,3 +513,12 @@ int main(int argc, char* argv[])
 
     return 0;
 }
+
+// On peut changer beaucoup de paramètres : 
+// - le rayon des jets = 0.3 , 
+// - ghost_area = 0.005, (en théorie plus c'est petit mieux c'est)
+// - ghost_maxrap = 0.4, (> rayon des jets + la rapidité)
+// - rayon d'affichage = 1 (4 c'est bien pour avoir un gros affichage, mais pour être précis vaut mieux prendre 0.1)
+// - recadrage = 0.8 pour les Zee
+
+// Si prompt IA : permettre de paramétré dans la consoles quittent à laisser des valeurs par défauts, faire un affichage vectorielle, avec des abscisses autres que de vieux arrondies, demander les bonnes valeurs pour r, area, maxrap, ds notre cas (Zee et jets).
