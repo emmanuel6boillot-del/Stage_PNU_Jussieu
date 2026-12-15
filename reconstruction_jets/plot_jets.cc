@@ -1,5 +1,7 @@
 #include "fastjet/ClusterSequence.hh"
 #include "fastjet/PseudoJet.hh"
+#include "fastjet/ClusterSequenceArea.hh"
+#include "fastjet/contrib/ValenciaPlugin.hh"
 
 #include <iostream>
 #include <fstream>
@@ -17,6 +19,7 @@
 
 using namespace std;
 using namespace fastjet;
+using namespace fastjet::contrib;
 
 // ------------------------------------------------------------
 // Image settings
@@ -366,12 +369,35 @@ int main(int argc, char* argv[])
     // 2. Perform FastJet clustering
     // --------------------------------------------------------
 
-    JetDefinition jet_def(ee_genkt_algorithm, 0.4,-1.0f);
+    JetDefinition jet_def(ee_genkt_algorithm, 0.2,-1.0f);
+    
+    // Définition des paramètres : R, beta, gamma
+    // double R = 0.7;
+    // double beta = 1.0;
+    //double gamma = 1.0;
+    //ValenciaPlugin * plugin = new ValenciaPlugin(R, beta, gamma);
 
-    ClusterSequence cs(particles, jet_def);
+    //JetDefinition jet_def(plugin); 
+    
 
-    vector<PseudoJet> jets =
-        sorted_by_pt(cs.inclusive_jets());
+
+    // 2. Configurer les ghosts (rapidité max et aire par ghost) si trop faible tendance à décaller le jets vers des phi splus grands
+    double ghost_maxrap = 0.4; // Doit couvrir la rapidité de vos particules + R
+    GhostedAreaSpec area_spec(ghost_maxrap);
+
+    // 3. Créer la définition d'aire (active_area ou active_area_explicit_ghosts)
+    AreaDefinition area_def(active_area_explicit_ghosts, area_spec);
+
+    // 4. Exécuter le clustering avec ajout automatique des ghosts
+    ClusterSequenceArea clust_seq(particles, jet_def, area_def);
+    double ptmin = 1;
+    vector<PseudoJet> jets = sorted_by_pt(clust_seq.inclusive_jets(ptmin));
+
+    // Accéder à l'aire d'un jet
+    for (const auto& jet : jets) {
+        cout << "pT: " << jet.pt() << " | Aire: " << jet.area() << endl;
+    }
+
 
     cout << "Found " << jets.size() << " jets." << endl;
 
