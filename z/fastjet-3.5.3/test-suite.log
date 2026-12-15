@@ -1,0 +1,25 @@
+=====================================
+   FastJet 3.5.3: ./test-suite.log
+=====================================
+
+# TOTAL: 1
+# PASS:  1
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+
+System information (uname -a): Linux 5.14.0-687.66.1.el9_8.x86_64 #1 SMP PREEMPT_DYNAMIC Thu Nov 5 17:03:23 UTC 2026 x86_64 x86_64 x86_64
+Distribution information (/etc/os-release):
+NAME="Rocky Linux"
+VERSION="9.8 (Blue Onyx)"
+RELEASE_TYPE="stable"
+ID="rocky"
+ID_LIKE="rhel centos fedora"
+VERSION_ID="9.8"
+PLATFORM_ID="platform:el9"
+PRETTY_NAME="Rocky Linux 9.8 (Blue Onyx)"
+
+.. contents:: :depth: 2
+

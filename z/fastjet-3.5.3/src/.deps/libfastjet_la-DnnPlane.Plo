@@ -1,0 +1,5 @@
+libfastjet_la-DnnPlane.lo: DnnPlane.cc /usr/include/stdc-predef.h \
+ ../include/fastjet/config.h ../include/fastjet/config_auto.h
+/usr/include/stdc-predef.h:
+../include/fastjet/config.h:
+../include/fastjet/config_auto.h:
