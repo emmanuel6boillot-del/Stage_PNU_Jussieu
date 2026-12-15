@@ -1,0 +1,6 @@
+libfastjet_la-Dnn2piCylinder.lo: Dnn2piCylinder.cc \
+ /usr/include/stdc-predef.h ../include/fastjet/config.h \
+ ../include/fastjet/config_auto.h
+/usr/include/stdc-predef.h:
+../include/fastjet/config.h:
+../include/fastjet/config_auto.h:

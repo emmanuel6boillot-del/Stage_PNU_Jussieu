@@ -1,0 +1,6 @@
+ligne_2_code
+
+g++ template_ghost.cc -o zee_ghost $(~/fastjet-install/bin/fastjet-config --cxxflags --libs --plugins) 
+./zee_ghost
+cat Zee_from_hits_evnmt.txt
+
